@@ -1,0 +1,11 @@
+{
+  "type": "code",
+  "modid": "poststeel",
+  "name": "Post Steel",
+  "authors": ["Teotale"],
+  "description": "Adds a crucible furnace progression path above blister steel.",
+  "version": "0.1.12",
+  "dependencies": {
+    "game": "*"
+  }
+}

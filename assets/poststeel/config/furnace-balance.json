@@ -1,0 +1,14 @@
+{
+  "temperature": {
+    "targetMinCelsius": 1300,
+    "targetMaxCelsius": 1500
+  },
+  "overheat": {
+    "stage1ThresholdSeconds": 20,
+    "stage2ThresholdSeconds": 45
+  },
+  "process": {
+    "requiredSoakSeconds": 90,
+    "abandonTimeoutSeconds": 30
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "poststeel:mod-name": "Post Steel",
+  "poststeel:mod-desc": "Crucible furnace progression above blister steel.",
+  "poststeel:furnace-state-idle": "Idle",
+  "poststeel:furnace-state-heating": "Heating",
+  "poststeel:furnace-state-soaking": "Soaking",
+  "poststeel:furnace-state-cooling": "Cooling",
+  "poststeel:furnace-state-recoverable": "Recoverable"
+}

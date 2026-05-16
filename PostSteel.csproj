@@ -1,0 +1,64 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <RootNamespace>PostSteel</RootNamespace>
+    <AssemblyName>PostSteel</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <OutputPath>bin\$(Configuration)\Mods\poststeel\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <VintageStoryDir Condition="'$(VINTAGE_STORY)' != ''">$(VINTAGE_STORY)</VintageStoryDir>
+    <VintageStoryDir Condition="'$(VintageStoryDir)' == '' and Exists('D:\Games\Vintagestory\VintagestoryAPI.dll')">D:\Games\Vintagestory</VintageStoryDir>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <DeployModId>poststeel</DeployModId>
+    <DeployModsRoot Condition="'$(VS_MODS_TEST)' != ''">$(VS_MODS_TEST)</DeployModsRoot>
+    <DeployModsRoot Condition="'$(DeployModsRoot)' == ''">$(APPDATA)\VintagestoryData\Mods</DeployModsRoot>
+    <DeployModDir>$(DeployModsRoot)\$(DeployModId)</DeployModDir>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStoryDir)/VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VintageStoryDir)/Lib/cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="protobuf-net.Core" Version="3.2.56" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="modinfo.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="assets\**">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+
+  <Target Name="DeployToVintageStoryMods" AfterTargets="Build" Condition="'$(Configuration)' == 'Release'">
+    <Message Text="Deploying $(DeployModId) to $(DeployModDir)" Importance="high" />
+    <RemoveDir Directories="$(DeployModDir)" />
+    <MakeDir Directories="$(DeployModDir)" />
+
+    <ItemGroup>
+      <DeployFiles Include="$(OutputPath)**\*.*" />
+    </ItemGroup>
+
+    <Copy
+      SourceFiles="@(DeployFiles)"
+      DestinationFiles="@(DeployFiles->'$(DeployModDir)\%(RecursiveDir)%(Filename)%(Extension)')" />
+  </Target>
+</Project>
